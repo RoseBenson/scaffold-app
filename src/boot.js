@@ -1,0 +1,2 @@
+// Applies the saved theme before the page is painted, so Slate and High contrast do not flash light first.
+try { const t = localStorage.getItem("scaffold.theme"); if (t === "slate" || t === "contrast") document.documentElement.dataset.theme = t; const m = localStorage.getItem("scaffold.motion"); if (m) document.documentElement.dataset.motion = m; else document.documentElement.dataset.motion = matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on"; } catch { /* storage blocked: defaults apply */ }
